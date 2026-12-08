@@ -65,3 +65,8 @@ This is an index into PANGAEA, not a replacement for it.
 352 datasets, 8,665 samples, 137,365 measurements. 231 species columns across 87 datasets - a
 quarter of the archive - needed a unit correction. Of 2,052 samples with both iron and manganese,
 101 carry enrichment factors above 3 for both, at a median Mn/Fe of 17.
+
+## Archived release
+
+DOI: https://doi.org/10.5281/zenodo.24984738
+Code: https://github.com/beici-dev/sedchem
