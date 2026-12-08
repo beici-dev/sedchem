@@ -1,4 +1,5 @@
-data/
+data/*
+!data/sediment_long.parquet
 out/
 __pycache__/
 *.pyc
