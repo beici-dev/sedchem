@@ -74,7 +74,7 @@ def main() -> None:
         ax.invert_yaxis()
         ax.set_xlabel("species columns corrected")
         ax.set_title(f"Unit corrections applied during harmonisation\n"
-                     f"{len(cal):,} columns across {cal.doi.nunique()} of 274 datasets",
+                     f"{len(cal):,} columns across {cal.doi.nunique()} datasets",
                      fontsize=11)
         for b, v in zip(bars, counts.values):
             ax.text(v + 1, b.get_y() + b.get_height() / 2, str(v), va="center", fontsize=9)
@@ -91,6 +91,7 @@ def femn_crossplot() -> None:
     frame = pd.read_parquet(ROOT / "data" / "sediment_long.parquet")
     wide = analysis.wide(frame)
     ef = analysis.enrichment(wide)
+    n_datasets = frame.doi.nunique()
     pair = ef[["Fe", "Mn"]].dropna()
     pair = pair[(pair.Fe > 0.01) & (pair.Mn > 0.01)]
     if pair.empty:
