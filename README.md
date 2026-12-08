@@ -2,55 +2,53 @@
 
 A harmonised, machine-readable compilation of marine sediment geochemistry, built from PANGAEA.
 
-[![harvest](https://img.shields.io/badge/datasets-274-informational)](#the-compilation)
-[![samples](https://img.shields.io/badge/samples-7506-informational)](#the-compilation)
-[![licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+![datasets](https://img.shields.io/badge/datasets-352-informational)
+![samples](https://img.shields.io/badge/samples-8665-informational)
+![measurements](https://img.shields.io/badge/measurements-137%2C365-informational)
+![licence](https://img.shields.io/badge/licence-MIT-blue)
 
 ## Why this exists
 
-PANGAEA holds tens of thousands of sediment geochemistry datasets. They are individually well
-curated and individually unusable at scale: every cruise reports its own column names, its own
-units, and its own idea of what to call manganese. Answering a question that spans more than one
-expedition therefore starts with weeks of manual reshaping.
+PANGAEA holds the largest open collection of marine geochemistry in existence. It is also, at
+scale, unusable: each of its tens of thousands of datasets is a separate text file with its own
+column names, its own units and its own vocabulary. Any question that spans more than one
+expedition starts with weeks of manual reshaping that nobody publishes and everybody repeats.
 
-This project does the reshaping once, in the open, and reports what had to be decided along the
-way. The output is a single long-format table in which every row carries the DOI it came from, so
-any number can be traced back to its source dataset.
+This project does the reshaping once, in the open, and reports what had to be decided.
 
 ## The compilation
 
 | | |
 | --- | --- |
-| source datasets | 274 of 700 attempted |
-| samples (dataset + depth) | 7,506 |
-| measurements | 115,619 |
+| DOIs attempted | 880 |
+| datasets kept | **352** |
+| samples (dataset + depth) | **8,665** |
+| measurements | **137,365** |
 | species recognised | 71 |
-| samples with survey coordinates | 7,494 |
-| samples with 4 or more elements | 5,016 |
+| samples with survey coordinates | 8,653 |
+| unit corrections applied | **231 columns across 87 datasets (25%)** |
 
-Datasets are rejected for stated reasons rather than silently dropped: 173 DOIs returned by search
-are not downloadable datasets (parent records and linked publications), 120 had no recognisable
-element column, 67 were pore water rather than sediment, 57 were access restricted.
+Rejections carry reasons rather than disappearing: 195 DOIs returned by search are not downloadable
+datasets (parent records and linked publications), 163 had no recognisable element column, 80 were
+pore water rather than sediment, 74 were access restricted, 16 lacked metadata.
 
 ## What makes it hard
 
-Three problems dominate, and each is handled explicitly rather than by hoping.
-
 **Units are not trustworthy.** A column labelled `ppm` may hold weight percent, which shifts every
 value by four orders of magnitude. Every species in every dataset is checked against a plausible
-concentration window and shifted by whole powers of ten if that brings it inside one. The default
-is to leave values alone; a correction only happens when the median is implausible as it stands.
-Every correction is written to `out/calibration_log.csv`.
+concentration window; a correction is applied only when the median is implausible as it stands, and
+the shift chosen is the one landing closest to the centre of that window. Corrections are never
+pulled toward crustal composition, because that would bias the data against the enrichment the
+analysis is looking for. Every correction is written to `out/calibration_log.csv`.
 
-**Quality control columns look exactly like data.** A dataset measuring lithium will often carry
-`Li [mg/kg]` next to `Li [mg/kg] (average measured values NIST-...)`. The trailing note is the
-only thing that distinguishes them, so the parser reads it and drops columns marked as standards,
-duplicates or precision estimates. Notes giving limits of quantification are deliberately kept:
-`Li [mg/kg] (LOQ=0.18)` is the measurement.
+**Quality control sits next to data and looks identical.** A lithium dataset carries both
+`Li [mg/kg]` and `Li [mg/kg] (average measured values NIST-...)`. Only the trailing note separates
+them, so the parser reads it and drops standards, duplicates and precision estimates. Notes giving
+limits of quantification are kept: `Li [mg/kg] (LOQ=0.18)` is the measurement.
 
-**Pore water is not sediment.** A great deal of PANGAEA's dissolved chemistry appears under the
-same search terms. A dataset is classified as solution phase when most of its columns carry
-concentration units like mmol/l, and excluded before any parsing of species.
+**Pore water hides among the sediments.** Much of PANGAEA's dissolved chemistry appears under the
+same search terms. A dataset is classified as solution phase when most of its columns carry units
+like mmol/l, and excluded before any species parsing.
 
 ## Use it
 
@@ -58,9 +56,11 @@ concentration units like mmol/l, and excluded before any parsing of species.
 python -m venv .venv
 .venv/Scripts/activate          # source .venv/bin/activate on macOS or Linux
 pip install -r requirements.txt
-python src/harvest.py --limit 700      # rebuild from PANGAEA, about 20 minutes
-python src/cli.py coverage             # what came out
-python src/cli.py report               # enrichment factors
+python src/harvest.py --limit 900      # rebuild from PANGAEA, about 25 minutes
+python src/cli.py coverage
+python src/cli.py report
+python src/figures.py
+pytest tests -q
 ```
 
 Or load the parquet directly:
@@ -71,43 +71,48 @@ frame = pd.read_parquet("data/sediment_long.parquet")
 frame[["doi", "lat", "lon", "depth_m", "species", "value"]].head()
 ```
 
-## Enrichment factors
+## What the data shows
 
 Composition is normalised to aluminium and compared with upper continental crust
-(Taylor & McLennan 1985), which is the conventional detrital reference:
+(Taylor & McLennan 1985), the conventional detrital reference:
 
     EF = (X / Al)_sample / (X / Al)_crust
 
-Detrital sediment sits near 1. Values well above 3 indicate an additional source, which in the
-marine realm usually means hydrothermal, authigenic or anthropogenic input.
-
 | element | n | median EF | p95 | fraction with EF > 3 |
 | --- | ---: | ---: | ---: | ---: |
-| Ti | 2,295 | 1.30 | 2.60 | 0.9% |
-| Fe | 2,165 | 1.36 | 19.4 | 12.8% |
-| Mn | 1,753 | 1.36 | 467 | 30.5% |
-| Ba | 1,432 | 1.56 | 26.7 | 29.7% |
-| Ca | 1,220 | 11.2 | 108 | 81.7% |
-| K | 1,441 | 0.64 | 1.09 | 0.0% |
+| Ti | 2,591 | 1.27 | 2.6 | 1.0% |
+| Fe | 2,470 | 1.34 | 3.0 | 5.1% |
+| Mn | 2,052 | 1.48 | 56 | 35.4% |
+| Ba | 1,743 | 1.65 | 6.9 | 23.9% |
+| K | 1,736 | 0.65 | 1.1 | 0.0% |
+| Ca | 1,272 | 9.33 | 53 | 79.3% |
 
-The median is what the bulk of the ocean looks like; the tail is what is interesting. Iron and
-manganese are the pair that matters: their enrichment factors separate metalliferous sediment from
-ordinary pelagic clay, and they separate it at the 95th percentile rather than the median.
+The detrital elements behave as they should: titanium at 1.27 with almost nothing above 3, and
+potassium below 1 because marine clay is potassium-poor relative to average crust. Calcium sits at
+9 because much of the sea floor is made of shells rather than rock, and no crustal normalisation
+makes that go away.
 
-**Calcium is not an anomaly.** Its median enrichment factor of 11 reflects carbonate, which is
-sediment made of shells rather than of rock, and no crustal normalisation makes that go away.
+Manganese is the element that departs. Its median is 1.48, close to detrital, but its upper tail
+reaches fifty times crustal and a third of all samples exceed 3. That is authigenic manganese oxide,
+and it is the signal that separates metalliferous sediment from ordinary pelagic clay.
 
-## What this does not do
+Of the 2,052 samples with both iron and manganese, **101 have both enrichment factors above 3**, at
+a median Mn/Fe ratio of 17. That is 4.9% of the ocean's sediment in this compilation - a distinct
+population, not a tail of the detrital one.
 
-The trace elements still carry residual unit problems that a power-of-ten check cannot catch,
-because the wrong unit sometimes lands inside the plausible window. Vanadium, cobalt and uranium
-enrichment factors should be read as indicative only. The major elements - Al, Fe, Mn, Ti, Ca, K -
-are reliable, and the analysis in this repository is restricted to them.
+![Fe and Mn enrichment](figures/fe_mn_crossplot.png)
 
-This is not a substitute for the source datasets. It is an index into them.
+## What is not solved
+
+Trace elements still carry residual unit errors that a power-of-ten check cannot catch, because the
+wrong unit sometimes lands inside the plausible window. Nickel, copper and vanadium enrichment
+factors should be read as indicative rather than quantitative. The major elements - aluminium, iron,
+manganese, titanium, calcium, potassium - are reliable, and the analysis is restricted to them.
+
+This is an index into PANGAEA, not a replacement for it.
 
 ## Data and licence
 
-Underlying data are from PANGAEA (https://pangaea.de) and remain under their original licences,
-mostly CC-BY. Each row carries the DOI of its source dataset; cite the originals. The code in this
-repository is MIT.
+Underlying data are from PANGAEA (<https://pangaea.de>) and remain under their original licences,
+mostly CC-BY. Every row carries the DOI of its source dataset; cite the originals. The code here is
+MIT.

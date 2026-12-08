@@ -132,9 +132,10 @@ def calibrate(records: list[tuple[str, float, float]]) -> tuple[list[tuple[str, 
             keep.append(group)
             continue
 
-        reference = REFERENCE_PPM.get(species)
-        if reference is None:
-            reference = (lo * hi) ** 0.5
+        # The target is the geometric centre of the plausible window, not the crustal value.
+        # Pulling corrections toward crust would bias every dataset against the enrichment the
+        # analysis is looking for.
+        reference = (lo * hi) ** 0.5
         candidates = [k for magnitude in (1, 2, 3, 4) for k in (magnitude, -magnitude)
                       if lo <= median * (10.0 ** k) <= hi]
         chosen = None

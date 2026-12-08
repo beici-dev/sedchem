@@ -55,11 +55,14 @@ def collect_dois(limit: int) -> list[str]:
     seen: set[str] = set()
     per_query = max(20, limit // len(QUERIES) + 5)
     for q in QUERIES:
-        try:
-            found = pangaea.search_dois(q, limit=per_query)
-        except Exception as exc:
-            print(f"  search failed for {q!r}: {exc}", flush=True)
-            continue
+        found = []
+        for attempt in range(3):
+            try:
+                found = pangaea.search_dois(q, limit=per_query)
+                break
+            except Exception as exc:
+                print(f"  search attempt {attempt + 1} failed for {q!r}: {type(exc).__name__}", flush=True)
+                time.sleep(2.0 * (attempt + 1))
         new = [d for d in found if d not in seen]
         seen.update(new)
         dois.extend(new)
