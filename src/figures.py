@@ -55,8 +55,8 @@ def main() -> None:
         ax.legend(loc="lower left", fontsize=8, framealpha=0.9, markerscale=2)
 
     axes[-1].set_xlabel("longitude")
-    fig.suptitle("Metalliferous marine sediment is a tail, not a population\n"
-                 "7,506 samples harmonised from 274 PANGAEA datasets", fontsize=12.5)
+    fig.suptitle("Where the enriched samples are\n"
+                 f"{len(wide):,} samples harmonised from {frame.doi.nunique()} PANGAEA datasets", fontsize=12.5)
     fig.tight_layout()
     fig.savefig(FIG / "enrichment_map.png", dpi=170, bbox_inches="tight", facecolor="white")
     print("figures/enrichment_map.png")
@@ -115,8 +115,8 @@ def femn_crossplot() -> None:
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("iron enrichment factor  (Fe/Al relative to crust)")
     ax.set_ylabel("manganese enrichment factor  (Mn/Al relative to crust)")
-    ax.set_title("Hydrothermal sediment separates on Mn, not on Fe\n"
-                 f"{len(pair):,} samples with both elements, from 274 PANGAEA datasets", fontsize=11)
+    ax.set_title("Metalliferous sediment is a separate population, not a tail\n"
+                 f"{len(pair):,} samples with both iron and manganese, from {n_datasets} PANGAEA datasets", fontsize=11)
     ax.legend(loc="lower right", fontsize=8.5, framealpha=0.92, markerscale=1.6)
     ax.grid(alpha=0.25, which="both")
     fig.tight_layout()
