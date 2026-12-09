@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Test
+        run: python -m pytest tests -q
+      - name: The committed parquet loads and has the documented shape
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          frame = pd.read_parquet("data/sediment_long.parquet")
+          assert len(frame) > 100000, len(frame)
+          assert frame.doi.nunique() > 300, frame.doi.nunique()
+          assert frame.species.nunique() > 60, frame.species.nunique()
+          assert frame[["lat", "lon"]].notna().all(axis=1).mean() > 0.99
+          print(f"{len(frame):,} rows, {frame.doi.nunique()} datasets, {frame.species.nunique()} species")
+          PY
+      - name: CLI runs
+        run: python src/cli.py coverage

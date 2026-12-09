@@ -2,6 +2,7 @@
 
 A harmonised, machine-readable compilation of marine sediment geochemistry, built from PANGAEA.
 
+[![ci](https://github.com/beici-dev/sedchem/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/sedchem/actions/workflows/ci.yml)
 ![datasets](https://img.shields.io/badge/datasets-352-informational)
 ![samples](https://img.shields.io/badge/samples-8665-informational)
 ![measurements](https://img.shields.io/badge/measurements-137%2C365-informational)
