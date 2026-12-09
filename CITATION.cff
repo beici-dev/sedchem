@@ -1,11 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite the archived release."
+message: "If you use this software, please cite the archived release."
 title: "sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA"
 authors:
   - name: "beici-dev"
-version: "0.1.0"
+version: "1.0.0"
 date-released: "2026-12-09"
 doi: "10.5281/zenodo.24984738"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24984738"
+    description: "This release"
+  - type: doi
+    value: "10.5281/zenodo.24984737"
+    description: "Concept DOI, always resolves to the latest version"
 url: "https://github.com/beici-dev/sedchem"
 license: MIT
-type: dataset
+type: software

@@ -7,7 +7,7 @@ A harmonised, machine-readable compilation of marine sediment geochemistry, buil
 ![samples](https://img.shields.io/badge/samples-8665-informational)
 ![measurements](https://img.shields.io/badge/measurements-137%2C365-informational)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984738.svg)](https://doi.org/10.5281/zenodo.24984738)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984737.svg)](https://doi.org/10.5281/zenodo.24984737)
 
 ## Why this exists
 
@@ -115,12 +115,17 @@ This is an index into PANGAEA, not a replacement for it.
 
 ## Cite it
 
-The archived release has a DOI: **[10.5281/zenodo.24984738](https://doi.org/10.5281/zenodo.24984738)**
+The concept DOI always resolves to the most recent version:
 
-    beici-dev (2026). sedchem: a harmonised compilation of marine sediment geochemistry
-    from PANGAEA. Zenodo. https://doi.org/10.5281/zenodo.24984738
+    beici-dev (2026). sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA.
+    Zenodo. https://doi.org/10.5281/zenodo.24984737
 
-Source code: <https://github.com/beici-dev/sedchem>
+This release specifically:
+
+    https://doi.org/10.5281/zenodo.24984738
+
+If you need the exact artefact you used, cite the version DOI. If you want to point at the project,
+cite the concept DOI.
 
 ## Data and licence
 
