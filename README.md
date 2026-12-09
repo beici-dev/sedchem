@@ -130,6 +130,45 @@ population, not a tail of the detrital one.
 
 ![Fe and Mn enrichment](figures/fe_mn_crossplot.png)
 
+## Does the cleaning change the answer?
+
+The compilation exists because a quarter of the datasets carried a unit error. That implies a second
+claim, which is testable: that the errors change the conclusions.
+
+Every correction is logged with its factor, so the archive's own numbers can be recovered exactly by
+dividing them back out. Three arms, same data, nothing else varied:
+
+| arm | datasets | samples | enriched in both Fe and Mn | fraction |
+| --- | ---: | ---: | ---: | ---: |
+| as archived, no correction | 352 | 8,653 | 304 | 14.8% |
+| corrected, as published | 352 | 8,653 | 101 | 4.9% |
+| every suspect dataset discarded | 265 | 7,618 | 42 | 2.6% |
+
+**The same data supports 2.6%, 4.9% or 14.8%, depending on what is done with the unit errors.**
+
+The medians barely move, and that is the point worth taking away:
+
+| element | median, corrected | median, as archived | change |
+| --- | ---: | ---: | ---: |
+| Ti | 1.27 | 1.27 | -0.00 |
+| Fe | 1.34 | 1.35 | +0.01 |
+| Mn | 1.48 | 1.50 | +0.02 |
+| Ba | 1.65 | 1.42 | -0.23 |
+| Ca | 9.33 | 11.18 | +1.85 |
+
+Every median stays within 0.23. The change is entirely in the tail:
+
+| element | p95, corrected | p95, as archived | factor |
+| --- | ---: | ---: | ---: |
+| Fe | 3.0 | 175.9 | 59x |
+| Mn | 56.4 | 4289.4 | 76x |
+| Ca | 52.8 | 1072.2 | 20x |
+
+**Cleaning decisions do not move the centre of a distribution. They move the tail, and the tail is
+where the conclusion lives**, because the finding is a claim about how many samples are enriched.
+
+Reproduce it with `python src/sensitivity.py`.
+
 ## What is not solved
 
 Trace elements still carry residual unit errors that a power-of-ten check cannot catch, because the
