@@ -142,6 +142,7 @@ MIT.
 
 ## Related
 
+- [minform](https://github.com/beici-dev/minform) - [doi:10.5281/zenodo.25011912](https://doi.org/10.5281/zenodo.25011912). Mineral formula recalculation from microprobe analyses.
 - [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) - preprint, [doi:10.5281/zenodo.25000643](https://doi.org/10.5281/zenodo.25000643). Three inflations in spatial machine learning, measured on three public spatial tasks.
 - [petrocalc](https://github.com/beici-dev/petrocalc) - [doi:10.5281/zenodo.24985366](https://doi.org/10.5281/zenodo.24985366). Standard petrological calculations, validated against the literature.
 - [grainstat](https://github.com/beici-dev/grainstat) - [doi:10.5281/zenodo.24985394](https://doi.org/10.5281/zenodo.24985394). Grain size statistics for siliciclastic sediment.
