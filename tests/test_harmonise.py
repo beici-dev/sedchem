@@ -90,3 +90,25 @@ def test_coordinates_come_from_the_metadata():
     frame, _ = harmonise.harmonise(ds)
     assert frame.lat.iloc[0] == pytest.approx(-25.551)
     assert frame.lon.iloc[0] == pytest.approx(33.203)
+
+def test_cleaning_changes_the_tail_not_the_median():
+    """Guards the sensitivity result in the README: the centre is stable, the tail is not.
+
+    If a future change to the calibration starts moving medians, this fails, which is the signal
+    that the corrections have become large enough to reshape the distribution rather than fix units.
+    """
+    import pathlib as _p
+    import pandas as _pd
+    import sys as _s
+
+    _s.path.insert(0, str(_p.Path(__file__).resolve().parent.parent / "src"))
+    import analysis
+    import sensitivity
+
+    root = _p.Path(__file__).resolve().parent.parent
+    frame = _pd.read_parquet(root / "data" / "sediment_long.parquet")
+    cal = _pd.read_csv(root / "out" / "calibration_log.csv")
+
+    table, pairs = sensitivity.compare(frame, cal)
+    assert table["median_change"].abs().max() < 0.5        # medians barely move
+    assert pairs["raw"][1] > 2 * pairs["corrected"][1]     # the tail count at least doubles

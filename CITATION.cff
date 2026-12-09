@@ -3,12 +3,12 @@ message: "If you use this software, please cite the archived release."
 title: "sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA"
 authors:
   - name: "beici-dev"
-version: "1.0.0"
+version: "0.2.0"
 date-released: "2026-12-09"
-doi: "10.5281/zenodo.24984738"
+doi: "10.5281/zenodo.25021437"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24984738"
+    value: "10.5281/zenodo.25021437"
     description: "This release"
   - type: doi
     value: "10.5281/zenodo.24984737"
