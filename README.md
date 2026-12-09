@@ -7,6 +7,7 @@ A harmonised, machine-readable compilation of marine sediment geochemistry, buil
 ![samples](https://img.shields.io/badge/samples-8665-informational)
 ![measurements](https://img.shields.io/badge/measurements-137%2C365-informational)
 ![licence](https://img.shields.io/badge/licence-MIT-blue)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/sedchem/blob/main/sedchem-in-five-minutes.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984737.svg)](https://doi.org/10.5281/zenodo.24984737)
 
 ## Why this exists
@@ -51,6 +52,12 @@ limits of quantification are kept: `Li [mg/kg] (LOQ=0.18)` is the measurement.
 **Pore water hides among the sediments.** Much of PANGAEA's dissolved chemistry appears under the
 same search terms. A dataset is classified as solution phase when most of its columns carry units
 like mmol/l, and excluded before any species parsing.
+
+## Try it without installing anything
+
+[Open the notebook in Colab](https://colab.research.google.com/github/beici-dev/sedchem/blob/main/sedchem-in-five-minutes.ipynb) - it loads the committed parquet straight from GitHub,
+reproduces the enrichment table below, and asserts that the numbers it computes match what is
+written here. If the notebook and the README ever disagree, that assertion fails loudly.
 
 ## Use it
 
