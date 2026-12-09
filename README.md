@@ -156,7 +156,9 @@ The medians barely move, and that is the point worth taking away:
 | Ba | 1.65 | 1.42 | -0.23 |
 | Ca | 9.33 | 11.18 | +1.85 |
 
-Every median stays within 0.23. The change is entirely in the tail:
+Calcium is the largest mover at +1.85, which is 20% of its corrected value; strontium moves 26%,
+barium 14%, and the rest by less than 2%. That is not nothing, and the earlier draft of this section
+said the medians stayed within 0.23, which was wrong. What holds is the comparison with the tail:
 
 | element | p95, corrected | p95, as archived | factor |
 | --- | ---: | ---: | ---: |
