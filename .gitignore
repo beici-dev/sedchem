@@ -1,6 +1,12 @@
 data/*
 !data/sediment_long.parquet
-out/
 __pycache__/
 *.pyc
 .venv/
+
+# The calibration log and the summary tables are the evidence for claims made in the README,
+# so they are committed. Large intermediate arrays are not.
+out/*
+!out/calibration_log.csv
+!out/harvest_log.csv
+!out/harmonisation_sensitivity.csv
