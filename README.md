@@ -138,13 +138,15 @@ claim, which is testable: that the errors change the conclusions.
 Every correction is logged with its factor, so the archive's own numbers can be recovered exactly by
 dividing them back out. Three arms, same data, nothing else varied:
 
-| arm | datasets | samples | enriched in both Fe and Mn | fraction |
-| --- | ---: | ---: | ---: | ---: |
-| as archived, no correction | 352 | 8,653 | 304 | 14.8% |
-| corrected, as published | 352 | 8,653 | 101 | 4.9% |
-| every suspect dataset discarded | 265 | 7,618 | 42 | 2.6% |
+| arm | datasets | samples | with both Fe and Mn | enriched in both | fraction of those |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| as archived, no correction | 352 | 8,653 | 2,052 | 304 | 14.8% |
+| corrected, as published | 352 | 8,653 | 2,052 | 101 | 4.9% |
+| every suspect dataset discarded | 265 | 7,618 | 1,597 | 42 | 2.6% |
 
-**The same data supports 2.6%, 4.9% or 14.8%, depending on what is done with the unit errors.**
+**The same data supports 2.6%, 4.9% or 14.8%, depending on what is done with the unit errors.** The fraction is of samples that have both elements measured, not of all samples; a reader who divides 304 by 8,653 gets 3.5%, and that is the wrong denominator.
+
+Arm C also changes the population, not only the values: it keeps 265 of 352 datasets, and the set eligible for the iron-manganese comparison falls to 1,597. Comparing 2.6% directly with 4.9% therefore mixes the effect of the rule with the effect of a smaller and non-random sample.
 
 The medians barely move, and that is the point worth taking away:
 
