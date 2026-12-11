@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Turn many heterogeneous PANGAEA datasets into one long-format table.
 
 Every dataset has its own column set, its own units and its own idea of what to call manganese.

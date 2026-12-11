@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Tests that pin down the decisions the harmoniser makes.
 
 These are not smoke tests. Each one corresponds to a failure mode that was observed in the real

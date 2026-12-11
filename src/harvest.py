@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Harvest PANGAEA sediment geochemistry into one parquet table.
 
     python src/harvest.py --limit 600 --workers 4

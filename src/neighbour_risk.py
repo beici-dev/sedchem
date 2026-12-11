@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Does correcting a unit pull a dataset toward its neighbours?
 
 A reader on the published article raised this: moving every suspect column onto a plausible window

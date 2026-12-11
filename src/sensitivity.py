@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """How much does the harmonisation change the scientific answer?
 
 The compilation exists because a quarter of the source datasets carried a unit error. That is a claim

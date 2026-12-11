@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Compositional analysis of the harmonised sediment table.
 
 The questions are the ones a geochemist would actually ask of a global sediment compilation:

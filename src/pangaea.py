@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Access to PANGAEA: search, download, and parse heterogeneous sediment datasets.
 
 PANGAEA serves each dataset as a text file with a metadata block and a tab separated table.
