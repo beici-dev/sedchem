@@ -114,3 +114,28 @@ def test_cleaning_changes_the_tail_not_the_median():
     # of twenty; the test asserts the ratio, not an absolute threshold
     assert table["median_change"].abs().max() < 2.5
     assert pairs["raw"][1] > 2 * pairs["corrected"][1]     # the tail count at least doubles
+
+def test_corrections_do_not_silently_flatten_neighbour_contrasts():
+    """The limitation documented in the README, pinned so a change to the calibration is noticed.
+
+    A reader objected that moving suspect columns onto a plausible window could compress real
+    geographic differences. The measurable form of that risk is the gap between a corrected dataset
+    and an uncorrected neighbour. If a future change makes the correction pull neighbours much
+    harder, this fails, and the README claim no longer holds.
+    """
+    import pathlib as _p
+    import pandas as _pd
+    import sys as _s
+
+    _s.path.insert(0, str(_p.Path(__file__).resolve().parent.parent / "src"))
+    import neighbour_risk
+
+    root = _p.Path(__file__).resolve().parent.parent
+    frame = _pd.read_parquet(root / "data" / "sediment_long.parquet")
+    calibration = _pd.read_csv(root / "out" / "calibration_log.csv")
+
+    table = neighbour_risk.neighbour_shift(frame, calibration)
+    assert len(table) > 30
+    # the median shift toward the neighbour stays small: well under a decade
+    assert table.change.median() > -0.6
+    assert abs(table.log10_gap_after.median()) < 2.0

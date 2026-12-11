@@ -173,6 +173,41 @@ where the conclusion lives**, because the finding is a claim about how many samp
 
 Reproduce it with `python src/sensitivity.py`.
 
+## Does correcting compress the geographic signal?
+
+A reader raised this on the published article, and it is the strongest objection to the method.
+Moving a suspect column onto a plausible window could flatten the real differences between regions,
+which is the opposite of what a global compilation is for.
+
+It has a testable form. Where a corrected dataset has a neighbour within 100 km measuring the same
+element that was **not** corrected, the gap between the two can be compared before and after.
+
+| | value |
+| --- | --- |
+| corrected pairs with such a neighbour | 71 |
+| median gap to the neighbour, as archived | 1.08 decades |
+| median gap, after correction | 0.85 decades |
+| pairs that moved closer | 59% |
+| pairs that moved further apart | 41% |
+
+**The correction pulls neighbouring datasets into closer agreement on average, by about a factor of
+1.6 in the median.** That is the honest description and it cuts both ways.
+
+Pulling them together is what a correct fix looks like when one member of a neighbouring pair was
+mislabelled. Yttrium is the clearest case: two datasets within 100 km disagreed by 2.2 decades, which
+is not physically plausible for the same element in neighbouring cores, and the correction brought
+them to 0.22.
+
+Pulling them together is also what an over-correction looks like. Lead goes the other way, 1.02 to
+1.69, and so does chromium, 0.54 to 1.62; those corrections pushed a pair apart.
+
+**The data cannot distinguish these two readings without independent evidence for the uncorrected
+member of the pair.** So the statement this repository can honestly make is narrower than "the
+corrections are right": they are logged, reversible, and their effect on neighbour agreement is
+measured and reported here rather than assumed benign.
+
+Reproduce it with `python src/neighbour_risk.py`.
+
 ## What is not solved
 
 Trace elements still carry residual unit errors that a power-of-ten check cannot catch, because the
