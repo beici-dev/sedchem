@@ -1,0 +1,13 @@
+Copyright 2026 beici-dev
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party material
+--------------------
+
+`data/sediment_long.parquet` is a harmonised compilation of datasets hosted by PANGAEA. The
+compilation is licensed as stated above; the measurements remain subject to the licence of each
+source dataset, which is recorded by DOI on every row. No source dataset's text or figures are
+redistributed.
+
+Python dependencies are referenced in `requirements.txt` and are not vendored.
