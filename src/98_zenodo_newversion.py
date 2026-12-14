@@ -22,26 +22,27 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "sed"
-RECORD_ID = "25194397"
+RECORD_ID = "25200989"
 CONCEPT_DOI = "10.5281/zenodo.24984737"
-NEW_VERSION = "0.2.2"
-TAG = "v0.2.2"
+NEW_VERSION = "0.2.3"
+TAG = "v0.2.3"
 REPO_URL = "https://github.com/beici-dev/sedchem"
 TITLE = "sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA"
 DESCRIPTION = (
     "A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 source datasets, "
     "8,665 samples, 137,365 measurements, the source DOI on every row. A quarter of the species "
     "columns had medians outside a plausible window; all corrections are logged with their factor and "
-    "are reversible. Version 0.2.2 redraws the three figures in a shared SciencePlots/Crameri style "
-    "and replaces the Fe-Mn crossplot with a joint distribution with marginal histograms; the "
-    "clustered 95% interval for the doubly enriched fraction remains [2.1%, 9.5%]."
+    "are reversible. Version 0.2.3 restores the full MIT licence text and copyright notice; the data, "
+    "figures and numbers are unchanged from 0.2.2, including the clustered 95% interval [2.1%, 9.5%] "
+    "for the doubly enriched fraction."
 )
 ZIP_NAME = "sedchem.zip"
-ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\sedchem-0.2.2.zip")
+ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\sedchem-0.2.3.zip")
 EXTRA_FILES = []
-STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_sed_022.json")
+STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_sed_023.json")
 API = "https://zenodo.org/api"
-TODAY = "2026-12-14"
+TODAY = "2026-12-15"
+LICENSE_ID = "mit-license"
 CURL = r"C:\Windows\System32\curl.exe"
 PROXY = "http://127.0.0.1:7897"
 
@@ -165,6 +166,7 @@ def publish() -> None:
     meta.update({
         "title": TITLE,
         "description": DESCRIPTION,
+        "license": LICENSE_ID,
         "version": NEW_VERSION,
         "publication_date": TODAY,
         "related_identifiers": [{
