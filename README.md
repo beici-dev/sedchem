@@ -125,15 +125,17 @@ reaches fifty times crustal and a third of all samples exceed 3. That is authige
 and it is the signal that separates metalliferous sediment from ordinary pelagic clay.
 
 Of the 2,052 samples with both iron and manganese, **101 have both enrichment factors above 3**, at
-a median Mn/Fe ratio of 17. That is 4.9% of the ocean's sediment in this compilation - a distinct
-population, not a tail of the detrital one.
+a median Mn/Fe ratio of 17. That is 4.9% of those 2,052 samples, not of the ocean's sediment: the
+compilation is a non-random retrieval and no area weighting is applied. The cluster is distinct in
+the iron-manganese plane; whether it is a separate population or a heavy tail is not tested here.
 
 ![Fe and Mn enrichment](figures/fe_mn_crossplot.png)
 
 ## Does the cleaning change the answer?
 
-The compilation exists because a quarter of the datasets carried a unit error. That implies a second
-claim, which is testable: that the errors change the conclusions.
+The compilation exists because a quarter of the species columns had medians outside a plausible
+window, most consistent with a unit error. That implies a second claim, which is testable: that the
+errors change the conclusions.
 
 Every correction is logged with its factor, so the archive's own numbers can be recovered exactly by
 dividing them back out. Three arms, same data, nothing else varied:
@@ -226,7 +228,7 @@ The concept DOI always resolves to the most recent version:
 
 This release specifically:
 
-    https://doi.org/10.5281/zenodo.24984737
+    https://doi.org/10.5281/zenodo.25021437
 
 If you need the exact artefact you used, cite the version DOI. If you want to point at the project,
 cite the concept DOI.

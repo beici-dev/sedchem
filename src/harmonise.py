@@ -108,7 +108,7 @@ PLAUSIBLE_WT = {"SiO2": (5, 100), "TiO2": (0.01, 10), "Al2O3": (0.5, 40), "Fe2O3
 
 
 def calibrate(records: list[tuple[str, float, float]]) -> tuple[list[tuple[str, float, float]], list[dict]]:
-    """Rescale or drop species whose magnitude is inconsistent with crustal concentrations.
+    """Rescale or drop species whose magnitude is inconsistent with a plausible concentration window.
 
     Unit errors in archived datasets are common: a column labelled ppm may hold weight percent,
     which shifts every value by four orders of magnitude. Rather than trusting the header, each

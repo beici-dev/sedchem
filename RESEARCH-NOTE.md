@@ -1,5 +1,9 @@
 # Harmonising 274 sediment geochemistry datasets from PANGAEA
 
+> This note describes an earlier 274-dataset run. The v0.2.0 release and the README report the
+> current run of 352 datasets, 8,653 samples and 101 doubly enriched samples. Where the two differ,
+> the README and `out/` are authoritative; the method description here still applies.
+
 ## The problem
 
 PANGAEA holds the largest open collection of marine geochemistry in existence. It is also, at
@@ -23,11 +27,12 @@ carrying the DOI of its source.
 
 ## Three things that turned out to matter
 
-**Unit errors are not rare.** 199 species columns across 68 of the 274 datasets - a quarter of the
-archive - had a median concentration inconsistent with any plausible sediment composition. Most
-were out by a factor of ten or a hundred. A column labelled ppm frequently held weight percent.
+**Implausible magnitudes are not rare.** 199 species columns across 68 of the 274 datasets - a
+quarter of the archive - had a median outside the plausible window. Most were consistent with a
+power-of-ten error, and a column labelled ppm frequently held weight percent; the check cannot
+distinguish an error from an unusual lithology.
 The correction is applied by whole powers of ten, choosing the shift that brings the median closest
-to the crustal reference among those that land inside the plausible window, and every correction is
+to the geometric centre of that window among those that land inside it, and every correction is
 logged.
 
 **Quality-control columns are indistinguishable from measurements except by their parenthetical
@@ -42,13 +47,13 @@ columns and excluded before any species parsing.
 ## What the data shows
 
 Normalised to aluminium and compared with upper continental crust, most marine sediment sits at an
-enrichment factor near 1, as it should. But the distribution has a second mode: 256 samples with
-both iron and manganese above three times crustal, with a median Mn/Fe ratio of 22. These are not
-a tail of the detrital population. They are a separate population, and the gap between the two is
-visible without any modelling.
+enrichment factor near 1, as it should. But the iron-manganese plane has a dense cluster away from
+the detrital population: 256 samples with both iron and manganese above three times crustal, at a
+median Mn/Fe ratio of 22. Whether that cluster is a separate population or the tail of a
+heavy-tailed distribution is not tested here; the gap is a description, not a test.
 
-That is the scientific content available from a harmonised compilation: not a new method, but the
-first opportunity to see the global distribution as a distribution rather than as a collection of
+That is the scientific content available from a harmonised compilation: not a new method, but an
+opportunity to see the global distribution as a distribution rather than as a collection of
 case studies.
 
 ## What is not solved
@@ -68,5 +73,5 @@ quarter of the archive - needed a unit correction. Of 2,052 samples with both ir
 
 ## Archived release
 
-DOI: https://doi.org/10.5281/zenodo.24984738
+DOI: https://doi.org/10.5281/zenodo.25021437
 Code: https://github.com/beici-dev/sedchem
