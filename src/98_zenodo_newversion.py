@@ -22,26 +22,24 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "sed"
-RECORD_ID = "25021437"
+RECORD_ID = "25194397"
 CONCEPT_DOI = "10.5281/zenodo.24984737"
-NEW_VERSION = "0.2.1"
-TAG = "v0.2.1"
+NEW_VERSION = "0.2.2"
+TAG = "v0.2.2"
 REPO_URL = "https://github.com/beici-dev/sedchem"
 TITLE = "sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA"
 DESCRIPTION = (
     "A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 source datasets, "
     "8,665 samples, 137,365 measurements, the source DOI on every row. A quarter of the species "
     "columns had medians outside a plausible window; all corrections are logged with their factor and "
-    "are reversible. Version 0.2.1 adds a dataset-clustered 95% interval for the 4.9% doubly enriched "
-    "fraction ([2.1%, 9.5%]), tests the Fe-Mn cloud with a Gaussian mixture (a second component "
-    "improves BIC by 1469), names the Mn/Fe ratio correctly (EF_Mn/EF_Fe = 17; concentration ratio "
-    "0.29), records the retrieval frame (880 DOIs, 352 usable, 74 not retrievable) and flags the "
-    "non-decimal unit errors the power-of-ten check cannot see."
+    "are reversible. Version 0.2.2 redraws the three figures in a shared SciencePlots/Crameri style "
+    "and replaces the Fe-Mn crossplot with a joint distribution with marginal histograms; the "
+    "clustered 95% interval for the doubly enriched fraction remains [2.1%, 9.5%]."
 )
 ZIP_NAME = "sedchem.zip"
-ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\sedchem.zip")
+ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\sedchem-0.2.2.zip")
 EXTRA_FILES = []
-STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_sed.json")
+STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_sed_022.json")
 API = "https://zenodo.org/api"
 TODAY = "2026-12-14"
 CURL = r"C:\Windows\System32\curl.exe"

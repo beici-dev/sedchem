@@ -245,7 +245,7 @@ The concept DOI always resolves to the most recent version:
 
 This release specifically:
 
-    https://doi.org/10.5281/zenodo.25194397
+    https://doi.org/10.5281/zenodo.25200989
 
 If you need the exact artefact you used, cite the version DOI. If you want to point at the project,
 cite the concept DOI.
