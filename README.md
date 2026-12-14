@@ -88,6 +88,8 @@ python src/harvest.py --limit 900      # rebuild from PANGAEA, about 25 minutes
 python src/cli.py coverage
 python src/cli.py report
 python src/figures.py
+python src/validate_claims.py      # clustered CI, mixture test, oxide/element check
+python src/retrieval_audit.py      # retrieval frame and the recall-review sample
 pytest tests -q
 ```
 
@@ -124,10 +126,12 @@ Manganese is the element that departs. Its median is 1.48, close to detrital, bu
 reaches fifty times crustal and a third of all samples exceed 3. That is authigenic manganese oxide,
 and it is the signal that separates metalliferous sediment from ordinary pelagic clay.
 
-Of the 2,052 samples with both iron and manganese, **101 have both enrichment factors above 3**, at
-a median Mn/Fe ratio of 17. That is 4.9% of those 2,052 samples, not of the ocean's sediment: the
-compilation is a non-random retrieval and no area weighting is applied. The cluster is distinct in
-the iron-manganese plane; whether it is a separate population or a heavy tail is not tested here.
+Of the 2,052 samples from 70 datasets with both iron and manganese, **101 have both enrichment
+factors above 3** — 4.9%, with a dataset-clustered 95% interval of [2.1%, 9.5%]. Their median
+EF_Mn/EF_Fe is 17; the concentration ratio Mn/Fe is 0.29. The width of that interval is the honest
+statement: the fraction is a property of these 70 datasets, not a global constant. The cluster is
+distinct in the iron-manganese plane; a two-component mixture fits far better than one (below), but
+mixture components are not geological populations.
 
 ![Fe and Mn enrichment](figures/fe_mn_crossplot.png)
 
@@ -146,7 +150,9 @@ dividing them back out. Three arms, same data, nothing else varied:
 | corrected, as published | 352 | 8,653 | 2,052 | 101 | 4.9% |
 | every suspect dataset discarded | 265 | 7,618 | 1,597 | 42 | 2.6% |
 
-**The same data supports 2.6%, 4.9% or 14.8%, depending on what is done with the unit errors.** The fraction is of samples that have both elements measured, not of all samples; a reader who divides 304 by 8,653 gets 3.5%, and that is the wrong denominator.
+**The same data supports 2.6%, 4.9% or 14.8%, depending on what is done with the unit errors.** The fraction is of samples that have both elements measured, not of all samples; a reader who divides 304 by 8,653 gets 3.5%, and that is the wrong denominator. The dataset-clustered interval on the 4.9% arm is [2.1%, 9.5%].
+
+**Two independent checks.** A two-component Gaussian mixture on log Fe and log Mn improves BIC by 1469 over one component, and a third component by another 621: the cloud is not a single lognormal. Where a dataset reports both an oxide and its element, Fe2O3/Fe and MnO/Mn sit at the stoichiometric ratio (factors 1.00 and 1.03), while MgO/Mg and TiO2/Ti do not (0.29 and 53). The last two are the class of non-decimal unit error the power-of-ten check cannot catch. `out/validation.json` carries the numbers.
 
 Arm C also changes the population, not only the values: it keeps 265 of 352 datasets, and the set eligible for the iron-manganese comparison falls to 1,597. Comparing 2.6% directly with 4.9% therefore mixes the effect of the rule with the effect of a smaller and non-random sample.
 
@@ -214,8 +220,19 @@ Reproduce it with `python src/neighbour_risk.py`.
 
 Trace elements still carry residual unit errors that a power-of-ten check cannot catch, because the
 wrong unit sometimes lands inside the plausible window. Nickel, copper and vanadium enrichment
-factors should be read as indicative rather than quantitative. The major elements - aluminium, iron,
-manganese, titanium, calcium, potassium - are reliable, and the analysis is restricted to them.
+factors should be read as indicative rather than quantitative.
+
+The oxide/element check finds the same class in the major elements: Fe2O3/Fe and MnO/Mn sit at the
+stoichiometric ratio (1.00 and 1.03), but MgO/Mg is 0.29 and TiO2/Ti 53 times the expected ratio in
+the datasets that report both. Aluminium, iron and manganese are the basis of the headline; titanium
+and magnesium are not treated as quantitative.
+
+The 4.9% is a property of the 70 datasets with both Fe and Mn measured, with a dataset-clustered
+interval of [2.1%, 9.5%]. The retrieval frame is 880 DOIs: 352 usable, 74 not retrievable (HTTP 401),
+and two rejection classes awaiting human review. `docs/retrieval.md` records the queries and counts;
+`out/recall_sample.csv` is the fixed sample to review. The parser drops the NIST/CRM columns, so the
+unit corrections have not yet been checked against a certified reference material. That is the next
+validation to do, and it is a limitation of this release rather than a solved problem.
 
 This is an index into PANGAEA, not a replacement for it.
 

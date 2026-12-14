@@ -1,0 +1,156 @@
+{
+  "samples_with_al_fe_mn": 2052,
+  "datasets_with_al_fe_mn": 70,
+  "both_enriched": 101,
+  "both_enriched_fraction": 0.04922027290448343,
+  "both_enriched_fraction_ci95_clustered": [
+    0.020875107210908125,
+    0.09516012430347473
+  ],
+  "mn_over_fe_median": 0.29195363682177056,
+  "mn_over_fe_median_ci95_clustered": [
+    0.03239312154908059,
+    0.3735662143937833
+  ],
+  "ef_mn_over_fe_median": 17.030628814603283,
+  "ef_mn_over_fe_median_ci95_clustered": [
+    1.889598757029701,
+    21.79136250630403
+  ],
+  "bimodality_bic": {
+    "1": 10971.887934367085,
+    "2": 9502.681620801277,
+    "3": 8881.293419327112
+  },
+  "bimodality_delta_bic_1_2": 1469.2063135658082,
+  "bimodality_delta_bic_2_3": 621.3882014741648,
+  "bimodality_fits": {
+    "1": {
+      "bic": 10971.887934367085,
+      "weights": [
+        1.0
+      ],
+      "means": [
+        [
+          -0.0,
+          0.0
+        ]
+      ]
+    },
+    "2": {
+      "bic": 9502.681620801277,
+      "weights": [
+        0.182,
+        0.818
+      ],
+      "means": [
+        [
+          0.83,
+          1.85
+        ],
+        [
+          -0.18,
+          -0.41
+        ]
+      ]
+    },
+    "3": {
+      "bic": 8881.293419327112,
+      "weights": [
+        0.164,
+        0.361,
+        0.474
+      ],
+      "means": [
+        [
+          0.97,
+          1.94
+        ],
+        [
+          0.2,
+          -0.44
+        ],
+        [
+          -0.49,
+          -0.34
+        ]
+      ]
+    }
+  },
+  "oxide_element_check": {
+    "Fe2O3": {
+      "datasets_with_both": 2,
+      "median_ratio": 6993.88013675461,
+      "expected_ppm_per_wt_pct": 6994.0,
+      "factor_vs_stoichiometric": 0.9999828619895068,
+      "within_33pct_of_stoichiometric": 2,
+      "within_33pct_of_ten_times": 0
+    },
+    "MgO": {
+      "datasets_with_both": 8,
+      "median_ratio": 1751.5505746434224,
+      "expected_ppm_per_wt_pct": 6030.0,
+      "factor_vs_stoichiometric": 0.290472732113337,
+      "within_33pct_of_stoichiometric": 0,
+      "within_33pct_of_ten_times": 0
+    },
+    "TiO2": {
+      "datasets_with_both": 1,
+      "median_ratio": 320275.0,
+      "expected_ppm_per_wt_pct": 5993.000000000001,
+      "factor_vs_stoichiometric": 53.4415151009511,
+      "within_33pct_of_stoichiometric": 0,
+      "within_33pct_of_ten_times": 0
+    },
+    "MnO": {
+      "datasets_with_both": 4,
+      "median_ratio": 7975.0,
+      "expected_ppm_per_wt_pct": 7745.0,
+      "factor_vs_stoichiometric": 1.0296965784377017,
+      "within_33pct_of_stoichiometric": 3,
+      "within_33pct_of_ten_times": 0
+    }
+  },
+  "oxide_only_counts": {
+    "Al2O3": {
+      "element_only": 82,
+      "oxide_only": 63,
+      "both": 0
+    },
+    "Fe2O3": {
+      "element_only": 140,
+      "oxide_only": 57,
+      "both": 2
+    },
+    "CaO": {
+      "element_only": 72,
+      "oxide_only": 55,
+      "both": 0
+    },
+    "K2O": {
+      "element_only": 56,
+      "oxide_only": 41,
+      "both": 0
+    },
+    "MgO": {
+      "element_only": 39,
+      "oxide_only": 44,
+      "both": 8
+    },
+    "Na2O": {
+      "element_only": 16,
+      "oxide_only": 43,
+      "both": 0
+    },
+    "TiO2": {
+      "element_only": 135,
+      "oxide_only": 43,
+      "both": 1
+    },
+    "MnO": {
+      "element_only": 197,
+      "oxide_only": 50,
+      "both": 4
+    }
+  }
+}

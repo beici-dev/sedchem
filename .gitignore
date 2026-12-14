@@ -10,3 +10,6 @@ out/*
 !out/calibration_log.csv
 !out/harvest_log.csv
 !out/harmonisation_sensitivity.csv
+!out/validation.json
+!out/retrieval_audit.json
+!out/recall_sample.csv

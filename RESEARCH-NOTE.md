@@ -49,8 +49,9 @@ columns and excluded before any species parsing.
 Normalised to aluminium and compared with upper continental crust, most marine sediment sits at an
 enrichment factor near 1, as it should. But the iron-manganese plane has a dense cluster away from
 the detrital population: 256 samples with both iron and manganese above three times crustal, at a
-median Mn/Fe ratio of 22. Whether that cluster is a separate population or the tail of a
-heavy-tailed distribution is not tested here; the gap is a description, not a test.
+median EF_Mn/EF_Fe of 22 (the concentration ratio is about 0.38). Whether that cluster is a separate
+population or the tail of a heavy-tailed distribution is not tested here; the gap is a description,
+not a test.
 
 That is the scientific content available from a harmonised compilation: not a new method, but an
 opportunity to see the global distribution as a distribution rather than as a collection of
@@ -69,7 +70,7 @@ This is an index into PANGAEA, not a replacement for it.
 
 352 datasets, 8,665 samples, 137,365 measurements. 231 species columns across 87 datasets - a
 quarter of the archive - needed a unit correction. Of 2,052 samples with both iron and manganese,
-101 carry enrichment factors above 3 for both, at a median Mn/Fe of 17.
+101 carry enrichment factors above 3 for both, at a median EF_Mn/EF_Fe of 17.
 
 ## Archived release
 

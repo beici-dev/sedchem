@@ -1,0 +1,16 @@
+{
+  "queries_file": "src/harvest.py:QUERIES (15 queries)",
+  "dois_returned": 880,
+  "status_counts": {
+    "ok": 352,
+    "not a dataset": 195,
+    "no recognised species": 163,
+    "solution phase, not sediment": 80,
+    "HTTP 401": 74,
+    "no metadata": 16
+  },
+  "usable_datasets": 352,
+  "usable_fraction": 0.4,
+  "not_retrievable_401": 74,
+  "review_sample": "out/recall_sample.csv (40 + 40, seed 0)"
+}
