@@ -11,6 +11,8 @@ A harmonised, machine-readable compilation of marine sediment geochemistry, buil
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/sedchem/blob/main/sedchem-in-five-minutes.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24984737.svg)](https://doi.org/10.5281/zenodo.24984737)
 
+**Public correction (2026-12-11).** The dev.to table originally omitted the denominator and the eligible-sample count: 14.8% is 304/2,052 samples with both Fe and Mn measured, not 304/8,653 (3.5%), and the discard arm drops to 265 datasets and 1,597 eligible samples. The table and the section "Does the cleaning change the answer?" now show these counts.
+
 ## Why this exists
 
 PANGAEA holds the largest open collection of marine geochemistry in existence. It is also, at
