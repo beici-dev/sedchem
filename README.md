@@ -45,7 +45,7 @@ value by four orders of magnitude. Every species in every dataset is checked aga
 concentration window; a correction is applied only when the median is implausible as it stands, and
 the shift chosen is the one landing closest to the centre of that window. Corrections are never
 pulled toward crustal composition, because that would bias the data against the enrichment the
-analysis is looking for. Every correction is written to `out/calibration_log.csv`.
+analysis is looking for. Every correction is written to `out/calibration_log.csv`. That file has one row per corrected `(doi, species)` column, with columns `doi, species, action, median`, and `factor`; join on `(doi, species)` to flag, exclude, or undo those columns in `data/sediment_long.parquet`. It is included in the released archive.
 
 **Quality control sits next to data and looks identical.** A lithium dataset carries both
 `Li [mg/kg]` and `Li [mg/kg] (average measured values NIST-...)`. Only the trailing note separates
