@@ -216,7 +216,7 @@ member of the pair.** So the statement this repository can honestly make is narr
 corrections are right": they are logged, reversible, and their effect on neighbour agreement is
 measured and reported here rather than assumed benign.
 
-Reproduce it with `python src/neighbour_risk.py`.
+Reproduce it with `python src/neighbour_risk.py`; the per-pair table is written to `out/neighbour_shift.csv`.
 
 ## What is not solved
 
