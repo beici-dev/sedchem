@@ -137,6 +137,8 @@ mixture components are not geological populations.
 
 ![Fe and Mn enrichment](figures/fe_mn_crossplot.png)
 
+*Figure 1. Iron–manganese enrichment plane for the 2,052 samples with both elements measured (101 samples enriched in both; dataset-clustered 95% interval [2.1%, 9.5%]). The marginal distributions and the two-component mixture are a descriptive summary of this dataset, not a global geological classification. Rendered from `out/` result tables by `src/figures.py`.*
+
 ## Does the cleaning change the answer?
 
 The compilation exists because a quarter of the species columns had medians outside a plausible

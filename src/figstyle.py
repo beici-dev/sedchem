@@ -19,13 +19,13 @@ plt.rcParams.update({
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "axes.linewidth": 0.6,
-    "axes.edgecolor": "#2b2f33",
+    "axes.edgecolor": "#1F2937",
     "axes.titlesize": 0,
     "axes.labelsize": 8,
     "xtick.labelsize": 7.2,
     "ytick.labelsize": 7.2,
     "axes.grid": True,
-    "grid.color": "#d9dde1",
+    "grid.color": "#E3E8ED",
     "grid.linewidth": 0.35,
     "grid.alpha": 0.7,
     "legend.frameon": False,
@@ -35,12 +35,12 @@ plt.rcParams.update({
 })
 
 SEQ = cmc.batlow
-TEAL = "#0a6b7c"
-RUST = "#b8561a"
-GOLD = "#c9962e"
-GREY = "#c3cad1"
-INK = "#2b2f33"
-MUTED = "#7d8790"
+TEAL = "#0F4D92"
+RUST = "#973F4E"
+GOLD = "#A26E12"
+GREY = "#C3CCD5"
+INK = "#1F2937"
+MUTED = "#6B7785"
 
 
 def label_panel(ax, text, x=-0.10, y=1.03):
